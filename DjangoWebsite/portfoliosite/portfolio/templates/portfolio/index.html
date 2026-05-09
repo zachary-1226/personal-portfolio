@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  {% load static %}
+  <link rel="stylesheet" type="text/css" href="{% static 'styles/styles.css' %}" />
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+  <title>Zachary 个人作品集</title>
+</head>
+  <body>
+    <header>
+      <h1 class="logo">Zachary</h1>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <label for="nav-toggle" class="nav-toggle-label">
+        <span></span>
+      </label>
+    </header>
+
+    <!-- Create a grid to layout information
+    Where the user can sort by popularity or most recent
+    When a user clicks on the portfolio item record the hit-->
+    <div class="main">
+      <span class="anchor" id="home"></span>
+      <section class="home" >
+        <h2>My Portfolio</h2>
+
+<!--        <div id="btn-container">-->
+<!--          <span>Filter:</span>-->
+<!--          <button class="btn" id="all">All</button>-->
+<!--          <button class="btn" id="fav">Favourite</button>-->
+<!--        </div>-->
+
+        {% if latest_portfolio_list %}
+          <div class="grid-container" id="items">
+            {% for item in latest_portfolio_list %}
+              <div class="grid-item">
+                <a href="/portfolio/{{ item.id }}/">
+                  <img src="{% static 'images/portfolioitems/'|add:item.item_img_id|add:'.png' %}"/>
+                  <p><b>
+                    {{ item.item_title }}
+                  </b></p>
+                  <p class="item-txt">Created: {{ item.item_date }}</p>
+                </a>
+              </div>
+            {% endfor %}
+
+          </div>
+        {% else %}
+          <p>No Portfolio Items are available at the moment. Sorry!</p>
+        {% endif %}
+            
+      </section>
+
+      <span class="anchor" id="about"></span>
+      <section class="about">
+        <h2>About Me</h2>
+        <div class="about-container">
+          <div class="profile-img">
+            <img src="{% static 'images/profile.jpg' %}" alt="profile">
+          </div>
+          <div class="about-text">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. </p>
+          </div>
+        </div>
+      </section>
+
+<!--  Needs to be connected to a managed email service for the emails to send -->
+      <span class="anchor" id="contact"></span>
+      <section class="contact" id="contact">
+        <h2>Contact</h2>
+        <form>
+          <label class="email-text">If you are curious to know more please contact me!</label><br><br>
+          <form id="contact_form" action="#">
+            <div class="row">
+              <label class="required" for="name"></label><br/>
+              <input id="name" class="input" name="name" type="text" value="" size="40" placeholder="Name"/><br/>
+              <span it="name_check" class="error_message"></span>
+            </div>
+            <div class="row">
+              <label class="required" for="email"></label><br/>
+              <input id="email" class="input" name="email" type="text" value="" size="40" placeholder="Email"/><br/>
+              <span it="email_check" class="error_message"></span>
+            </div>
+            <div class="row">
+              <label class="required" for="message"></label><br/>
+              <textarea id="message" class="input" name="message" rows="7" cols="35" placeholder="Message"></textarea><br/>
+              <span it="message_check" class="error_message"></span>
+            </div>
+            <br/>
+            <input id="submit_form" class="btn" type="submit" value="Send Email"/>
+        </form>
+      </section>
+    </div>
+
+
+    <div class="footer-container">
+      <p class="footer">Author: Zachary</p>
+      <p class="footer">Copyright &copy; 2026</p>
+    </div>
+
+  <!-- NOTE: Below are the original jQuery scripts to be used with aws services (Lambda, DynamoDB) -->
+
+    <!-- <script src="/scripts/items.js" defer></script>  -->
+  <!--  <script src="http://code.jquery.com/jquery-1.11.0.min.js"></script>-->
+  <!--  <script type="text/javascript">-->
+  <!--    var ITEM_API_URL = 'https://uxz2c4l1s8.execute-api.us-east-1.amazonaws.com/first/items';-->
+  <!--    var CONTACT_API_URL = 'https://uxz2c4l1s8.execute-api.us-east-1.amazonaws.com/first/email';-->
+  <!--    var date_option = {hour: 'numeric', minute: 'numeric', year: 'numeric', month: 'short', day: 'numeric'};-->
+
+  <!-- DESCRIPTION: This function retrieved and loaded the portfolio items for the website -->
+
+  <!--    $(document).ready(function(){-->
+  <!--      $.ajax({-->
+  <!--        type: 'GET',-->
+  <!--        url: ITEM_API_URL,-->
+
+  <!--        success: function(data){-->
+  <!--          $('#items').html('');-->
+
+  <!--          data.body.forEach(function(item){-->
+
+  <!--            let date = new Date(item.Time*1000);-->
+
+  <!--            $('#items').append(-->
+  <!--              '<div class="grid-item">'-->
+  <!--                + '<img src="images/' + item.ItemName + '.png"/>'-->
+  <!--                + '<p><b>' + item.ItemName + '</b></p>'-->
+  <!--                + '<p>Hits: ' + item.Hits + '</p>'-->
+  <!--                + '<p class="item-txt">Created: ' + date.toLocaleDateString("en-US", date_option) + '</p></div>'-->
+  <!--            );-->
+  <!--          })-->
+  <!--        }-->
+  <!--      });-->
+  <!--    });-->
+
+  <!-- DESCRIPTION: This method uploaded a new portfolio item to the database. -->
+
+  <!--    $('#addButton').on('click', function(){-->
+  <!--      $.ajax({-->
+  <!--        type: 'POST',-->
+  <!--        url: ITEM_API_URL,-->
+  <!--        data: JSON.stringify({"ItemName": $('#item-name').val()}),-->
+  <!--        contentType: "application/json",-->
+
+  <!--        success: function(data){-->
+  <!--          document.getElementById('item-name').value='';-->
+  <!--          location.reload();-->
+  <!--        }-->
+  <!--      });-->
+
+  <!--      return false;-->
+  <!--    });-->
+
+  <!-- DESCRIPTION: This method utilised Amazon SMS, lambda and APIs to send messages direct from a website form to the designated email address. -->
+
+  <!--    $('#submit_form').on('click', function(){-->
+  <!--      if ($('#name').val()==""||$('#email').val()==""||$('#message').val()=="")-->
+  <!--        {-->
+  <!--        alert("All fields are required, please try again.");-->
+  <!--        }-->
+
+  <!--      $.ajax({-->
+  <!--        type: 'POST',-->
+  <!--        url: CONTACT_API_URL,-->
+  <!--        data: JSON.stringify({-->
+  <!--          "name": $('#name').val(),-->
+  <!--          "email": $('#email').val(),-->
+  <!--          "message": $('#message').val(),-->
+  <!--        }),-->
+  <!--        contentType: "application/json",-->
+
+  <!--        success: function(data){-->
+  <!--          document.getElementById('name').value='';-->
+  <!--          document.getElementById('email').value='';-->
+  <!--          document.getElementById('message').value='';-->
+  <!--        }-->
+  <!--      })-->
+  <!--    })-->
+  <!--  </script>-->
+  </body>
+</html>

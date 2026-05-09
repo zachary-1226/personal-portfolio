@@ -1,0 +1,12 @@
+[tool.poetry]
+name = "personalportfolio"
+version = "1.0.0"
+description = "A personal portfolio website built with Python and Django."
+authors = ["Zachary"]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+django = "4.1.5"
+
+[tool.poetry.scripts]
+start = "site_runner:main"
